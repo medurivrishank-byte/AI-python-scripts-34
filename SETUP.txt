@@ -1,0 +1,26 @@
+STORY NARRATOR (Codingal AI Expert, Module 6 Lesson 4) - complete activity (teacher's copy)
+
+What is in this folder
+  story_narrator.py     the finished program (85 lines)
+  my_story.txt          the 5-sentence test story
+  requirements.txt      the packages, for installing by hand if you want to
+
+How to run it
+  1. Unzip the whole folder. Open a terminal inside it.
+  2. Run:  python story_narrator.py
+     The first run installs numpy, onnxruntime, soundfile, sounddevice, phonemizer and espeakng-loader by itself, then
+     downloads the voice model (Kitten TTS micro 0.8, 36 MB) into a new "models" folder. Internet is needed once.
+     By hand the packages are:  python -m pip install -r requirements.txt
+  3. Pick a voice and a speed, type a story, press Enter on an empty line. It prints each sentence's speech sounds and
+     tokens, saves audiobook_<voice>.wav and plays it.
+  4. No speakers, or a quick check:  python story_narrator.py --file my_story.txt --test
+  5. Stop: Ctrl+C in the terminal. Errors appear in the terminal.
+
+Teacher check before class
+  python story_narrator.py --file my_story.txt --test
+  should print 5 numbered sentences ([1] 55 tokens -> 4.8 s ... [5] 78 tokens -> 6.3 s) and end with
+  "Made 25.8 s of audio in N s. Saved audiobook_luna.wav". Sentence 2 shows the speech sounds ɹˈiːd for "read": that is
+  the real mistake the class listens for in step 6 (it should sound like "red").
+
+Licences: phonemizer and espeak-ng are GPL-3.0 programs that pip installs on the computer; they are never inside this
+zip. The Kitten TTS micro 0.8 model (Apache-2.0) is downloaded from Codingal's shared Module 6 model pack.
